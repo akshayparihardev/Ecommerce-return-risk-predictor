@@ -1,0 +1,6 @@
+streamlit
+torch
+pytorch-tabnet
+scikit-learn
+numpy
+pandas
