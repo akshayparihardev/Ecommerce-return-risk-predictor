@@ -41,6 +41,34 @@ def load_assets():
     model.eval()
     return model, scaler, le_cat
 
+# --- SIDEBAR GUIDE ---
+with st.sidebar:
+    st.header("📖 How to Use")
+    st.markdown("""
+    Fill in the 4 order details on the right and click **Predict Return Risk**.
+
+    ---
+    **🏷️ Product Category**  
+    Select from 73 real Olist product categories. Categories like fashion and electronics historically have higher return rates.
+
+    ---
+    **💰 Price (R$)**  
+    The product price in Brazilian Reais. Range: R$10 – R$2000.
+
+    ---
+    **🚚 Freight Value (R$)**  
+    Shipping charge for the order.  
+    ⚠️ Freight > R$40 is a **strong return signal** — customers paying high freight on cheap products complain more.
+
+    ---
+    **📅 Delivery Days**  
+    Days between order placement and delivery.  
+    ⚠️ > 25 days significantly increases dissatisfaction risk.
+
+    ---
+    """)
+    st.info("🧠 **Model:** Text Fusion DNN  \n**AUC:** 0.6998  \n**Trained on:** 108,479 real orders")
+
 # --- MAIN APP ---
 st.title("🛒 E-Commerce Return Risk Predictor")
 st.markdown("**Powered by Text Fusion DNN trained on 108,479 Olist orders**")
